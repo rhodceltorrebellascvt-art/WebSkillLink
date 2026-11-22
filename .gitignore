@@ -1,0 +1,23 @@
+# Environment credentials
+.env
+.env.*
+!.env.example
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Private storage and logs
+htdocs/storage/*
+!htdocs/storage/.gitkeep
+*.log
+*.bak
+
+# Dependencies
+htdocs/vendor/
+node_modules/
+
+# Editor and system files
+.vscode/
+.DS_Store

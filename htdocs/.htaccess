@@ -1,0 +1,19 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to private folders
+    RewriteRule ^(src|scripts|database|storage|vendor)(/|$) - [F,L,NC]
+
+    # Redirect browser requests to clean URLs
+    RewriteCond %{REQUEST_METHOD} ^GET$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+([A-Za-z0-9-]+)\.php[\s?] [NC]
+    RewriteRule ^([A-Za-z0-9-]+)\.php$ /$1 [R=302,L,NE]
+
+    # Keep existing files and folders working
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Load PHP files for clean URLs
+    RewriteRule ^([A-Za-z0-9-]+)/?$ $1.php [L]
+</IfModule>
