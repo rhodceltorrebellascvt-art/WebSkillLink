@@ -10,7 +10,7 @@ try {
         flash('success', 'Booking CONFIRMED. Other pending requests were rejected and messages are now enabled.');
     } elseif ($action === 'reject') {
         $stmt = db()->prepare("UPDATE requests SET status='REJECTED' WHERE id=? AND post_id=? AND status='PENDING'
-            AND EXISTS (SELECT 1 FROM posts WHERE id=? AND user_id=? AND status='OPEN')");
+            AND EXISTS (SELECT 1 FROM posts WHERE id=? AND user_id=? AND status='OPEN' AND is_hidden=0)");
         $stmt->execute([$requestId, $postId, $postId, $user['id']]);
         if ($stmt->rowCount() !== 1) throw new DomainException('This request cannot be rejected now.');
         flash('success', 'The request was rejected. The post remains OPEN.');

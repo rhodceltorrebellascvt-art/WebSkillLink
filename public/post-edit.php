@@ -7,14 +7,14 @@ $stmt->execute([$id, $user['id']]); $post = $stmt->fetch();
 if (!$post) fail('Post not found or you do not own it.', 404);
 $stmt = $pdo->prepare('SELECT COUNT(*) FROM requests WHERE post_id = ?');
 $stmt->execute([$id]);
-if ($post['status'] !== 'OPEN' || $stmt->fetchColumn() > 0) fail('Only OPEN posts without requests can be edited.', 403);
+if ($post['status'] !== 'OPEN' || (int)$post['is_hidden'] === 1 || $stmt->fetchColumn() > 0) fail('Only OPEN posts without requests can be edited.', 403);
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_post_csrf();
     try {
         $data = validate_post($_POST);
         $stmt = $pdo->prepare("UPDATE posts SET type=?, title=?, category=?, locality=?, work_date=?, start_time=?, end_time=?, description=?
-          WHERE id=? AND user_id=? AND status='OPEN' AND NOT EXISTS (SELECT 1 FROM requests WHERE post_id=posts.id)");
+          WHERE id=? AND user_id=? AND status='OPEN' AND is_hidden=0 AND NOT EXISTS (SELECT 1 FROM requests WHERE post_id=posts.id)");
         $stmt->execute([$data['type'], $data['title'], $data['category'], $data['locality'], $data['work_date'],
             $data['start_time'], $data['end_time'], $data['description'], $id, $user['id']]);
         if ($stmt->rowCount() === 0) throw new DomainException('You cannot edit a post after someone requests it.');

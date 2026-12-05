@@ -11,7 +11,7 @@ function accept_request(int $postId, int $requestId, int $ownerId): void
         $stmt = $pdo->prepare('SELECT * FROM posts WHERE id = ?');
         $stmt->execute([$postId]);
         $post = $stmt->fetch();
-        if (!$post || (int)$post['user_id'] !== $ownerId || $post['status'] !== 'OPEN') {
+        if (!$post || (int)$post['user_id'] !== $ownerId || ($post['status'] !== 'OPEN' || (int)$post['is_hidden'] === 1)) {
             throw new DomainException('This post is no longer open, or you are not its owner.');
         }
 

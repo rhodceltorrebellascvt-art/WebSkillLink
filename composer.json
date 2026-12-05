@@ -1,0 +1,11 @@
+{
+  "name": "skilllink/community-marketplace",
+  "description": "Deployable PHP/SQLite community skills marketplace",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo_sqlite": "*",
+    "ext-openssl": "*",
+    "phpmailer/phpmailer": "^6.10"
+  }
+}
