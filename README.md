@@ -1,7 +1,1 @@
-**SkillLink**
-
-Software Engineering Project 
-
-UCOS 4-1
-
-Trello: https://skilllink.atlassian.net/jira/core/projects/WEB/board?filter=&groupBy=none
+Version 1 – MVP: The original working system with basic registration, job postings, service listings, booking requests, and other core features.
