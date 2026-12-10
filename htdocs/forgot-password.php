@@ -17,5 +17,6 @@ page_header('Forgot password'); ?>
 <section class="panel state-card"><div class="state-icon">↺</div><h1>Reset your password</h1><p>Enter your account email. We'll send a secure password reset link that expires in one hour.</p>
 <?php if($message):?><div class="alert alert-success"><?=h($message)?></div><?php endif?>
 <?php if($error):?><div class="alert alert-error"><?=h($error)?></div><?php endif?>
-<form method="post"><?=csrf_field()?><label>Email address<input type="email" name="email" maxlength="190" required placeholder="name@example.com" autocomplete="email"></label><button class="button" type="submit">Send reset link</button></form><p class="auth-bottom"><a href="/login.php">Back to login</a></p></section>
+<form method="post"><?=csrf_field()?><label>Email address<input type="email" name="email" maxlength="190" required placeholder="name@example.com" autocomplete="email"></label><button class="button" type="submit">Send reset link</button></form><p class="auth-bottom">Haven't verified your email yet? <a href="/verification-pending">Complete email verification</a></p>
+<p class="auth-bottom"><a href="/login">Back to login</a></p></section>
 <?php page_footer(); ?>
