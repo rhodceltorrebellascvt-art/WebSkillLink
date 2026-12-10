@@ -4,7 +4,6 @@
 **Project Name:** SkillLink: A Web-Based Community Skill-Sharing Marketplace  
 **Target System URL:** `https://skilllink.great-site.net`  
 **Evaluation Standard:** ISO/IEC 25010:2023 & ISO/IEC/IEEE 29119-3  
-**Date of Execution:** December 10, 2026  
 
 ---
 
